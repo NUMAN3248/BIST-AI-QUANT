@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=7.4
+pytest-cov>=4.1
+ruff>=0.4
+pandas>=2.0  # yalnızca test_live_data.py'de sahte yfinance yanıtı kurmak için

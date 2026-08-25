@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bist-ai-quant"
+version = "0.3.0"
+description = "BIST hisseleri için araştırma/backtest amaçlı, broker-bağımsız kantitatif analiz çatısı."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "BIST-AI-QUANT contributors" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]
+live = ["yfinance>=0.2.40", "requests>=2.31"]
+
+[project.scripts]
+bist-ai-quant = "bist_ai_quant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# Günlük bar tarihleri kasıtlı olarak "naive" (saat dilimsiz) tutulur.
+"src/bist_ai_quant/data/loader.py" = ["DTZ007"]

@@ -1,0 +1,19 @@
+# Örnek konfigürasyon. Gerçek kullanım için `settings.yaml` olarak kopyalayıp
+# kendi değerlerinizi girin. Bu dosya sürüm kontrolüne DAHİL EDİLMEMELİDİR
+# (bkz. .gitignore) — özellikle içine API anahtarı yazarsanız.
+
+ma_reaction_engine:
+  periods: [34, 55, 89, 144, 233, 377]
+  reaction_window: 5      # temastan sonra kaç bar bakılacak
+  fakeout_window: 3       # kırılımın sahte sayılması için kaç bar
+  touch_tolerance_pct: 0.3
+
+backtest:
+  initial_capital: 100000
+  commission_pct: 0.10    # işlem başına, tek yön
+  slippage_pct: 0.05
+
+# Canlı emir / broker ayarları — bilinçli olarak devre dışı.
+# V1.0 öncesi hiçbir zaman true yapılmamalıdır.
+live_trading:
+  enabled: false

@@ -1,0 +1,2 @@
+# Çekirdek: kasıtlı olarak bağımsız (saf Python) — sadece std lib kullanılır.
+# Geliştirme/test bağımlılıkları için requirements-dev.txt dosyasına bakın.
